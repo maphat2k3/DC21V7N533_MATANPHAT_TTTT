@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý hồ sơ</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+        h2 {
+            text-align: center;
+        }
+        input, select, button {
+            padding: 5px;
+            margin: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Hệ thống quản lý hồ sơ hành chính (Demo)</h2>
+
+<div>
+    <input type="text" id="ten" placeholder="Tên hồ sơ">
+    <input type="text" id="nguoi" placeholder="Người nộp">
+    
+    <select id="trangthai">
+        <option>Đang xử lý</option>
+        <option>Đã duyệt</option>
+        <option>Từ chối</option>
+    </select>
+
+    <button onclick="themHoSo()">Thêm hồ sơ</button>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Tên hồ sơ</th>
+            <th>Người nộp</th>
+            <th>Trạng thái</th>
+            <th>Xóa</th>
+        </tr>
+    </thead>
+    <tbody id="ds"></tbody>
+</table>
+
+<script>
+let danhSach = [];
+
+function themHoSo() {
+    let ten = document.getElementById("ten").value;
+    let nguoi = document.getElementById("nguoi").value;
+    let trangthai = document.getElementById("trangthai").value;
+
+    if (ten === "" || nguoi === "") {
+        alert("Nhập đầy đủ thông tin!");
+        return;
+    }
+
+    danhSach.push({ten, nguoi, trangthai});
+    hienThi();
+
+    document.getElementById("ten").value = "";
+    document.getElementById("nguoi").value = "";
+}
+
+function xoa(index) {
+    danhSach.splice(index, 1);
+    hienThi();
+}
+
+function hienThi() {
+    let html = "";
+    danhSach.forEach((item, i) => {
+        html += `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${item.ten}</td>
+                <td>${item.nguoi}</td>
+                <td>${item.trangthai}</td>
+                <td><button onclick="xoa(${i})">Xóa</button></td>
+            </tr>
+        `;
+    });
+    document.getElementById("ds").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
